@@ -1,0 +1,25 @@
+#!/sbin/sh
+# ============================================================
+# Magisk Module Installer - WiFi Country Code Fix
+# Compatible with Magisk v20.4+
+# ============================================================
+SKIPUNZIP=1
+
+ui_print "**********************************"
+ui_print "   WiFi Country Code Fix v1.0"
+ui_print "   For Samsung devices in Syria"
+ui_print "**********************************"
+ui_print ""
+ui_print "- Extracting module files..."
+
+unzip -o "$ZIPFILE" 'module.prop' -d "$MODPATH" >&2
+unzip -o "$ZIPFILE" 'service.sh'  -d "$MODPATH" >&2
+
+ui_print "- Setting permissions..."
+set_perm_recursive "$MODPATH" root root 0755 0644
+set_perm "$MODPATH/service.sh" root root 0755
+
+ui_print ""
+ui_print "- Install complete!"
+ui_print "- WiFi will be fixed ~20s after next reboot."
+ui_print ""

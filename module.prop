@@ -1,0 +1,6 @@
+id=wifi-country-fix
+name=WiFi Country Code Fix (Syria/SY)
+version=v1.0
+versionCode=1
+author=CopilotFix
+description=Forces US WiFi regulatory domain on every boot. Fixes no-WiFi issue on Samsung devices in Syria caused by MCC 417 (SY) being pushed to the SLSI driver which maps it to regulatory domain 99 (zero channels).
